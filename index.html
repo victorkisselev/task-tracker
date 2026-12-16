@@ -13,44 +13,51 @@
             <h1>Task Tracker</h1>
             <section class="task">
                 <p class="taskLabel">Take care of the animals</p>
-                <button class="completeTask, taskBtn">Mark Complete</button>
-                <button class="editTask, taskBtn">Edit Task</button>
-                <button class="addSubtask, taskBtn">Add subtask</button>
-                <div class="subtask">
+                <button class="notes taskBtn taskBtn" title="Remember to walk the dog before noon!">Notes 𓂃✍︎</button>
+                <button class="completeTask taskBtn">Mark Complete</button>
+                <button class="editTask taskBtn">Edit Task</button>
+                <button class="addSubtask taskBtn">Add subtask</button>
+                <div class="task">
                     <p class="taskLabel">Walk the dog</p>
-                    <button class="completeSubtask, taskBtn">Mark Complete</button>
-                    <button class="editTask, taskBtn">Edit Task</button>
-                    <button class="addSubsubtask, taskBtn">Add subtask</button>
+                    <button class="notes taskBtn" title="Remember to walk the dog before noon!">Notes 𓂃✍︎</button>
+                    <button class="completeTask taskBtn">Mark Complete</button>
+                    <button class="editTask taskBtn">Edit Task</button>
+                    <button class="addSubtask taskBtn">Add subtask</button>
                 </div>
-                <div class="subtask">
+                <div class="task">
                     <p class="taskLabel">Feed the birds</p>
-                    <button class="completeSubtask, taskBtn">Mark Complete</button>
-                    <button class="editTask, taskBtn">Edit Task</button>
-                    <button class="addSubsubtask, taskBtn">Add subtask</button>
+                    <button class="notes taskBtn" title="Remember to feed the birds in the morning!">Notes 𓂃✍︎</button>
+                    <button class="completeTask taskBtn">Mark Complete</button>
+                    <button class="editTask taskBtn">Edit Task</button>
+                    <button class="addSubtask taskBtn">Add subtask</button>
                 </div>
             </section>
             <section class="task">
                 <p class="taskLabel">Wash the dishes</p>
-                <button class="completeTask, taskBtn">Mark Complete</button>
-                <button class="editTask, taskBtn">Edit Task</button>
-                <button class="addSubtask, taskBtn">Add subtask</button>
-                <div class="subtask complete">
+                <button class="notes taskBtn" title="Remember to wash the dishes before dinner!">Notes 𓂃✍︎</button>
+                <button class="completeTask taskBtn">Mark Complete</button>
+                <button class="editTask taskBtn">Edit Task</button>
+                <button class="addSubtask taskBtn">Add subtask</button>
+                <div class="task complete">
                     <p class="taskLabel">Gather them in the sink</p>
-                    <button class="completeSubtask, taskBtn">Mark Incomplete</button>
-                    <button class="editTask, taskBtn">Edit Task</button>
-                    <button class="addSubsubtask, taskBtn">Add subtask</button>
+                    <button class="notes taskBtn" title="be carefull...">Notes 𓂃✍︎</button>
+                    <button class="completeTask taskBtn">Mark Incomplete</button>
+                    <button class="editTask taskBtn">Edit Task</button>
+                    <button class="addSubtask taskBtn">Add subtask</button>
                 </div>
-                <div class="subtask">
+                <div class="task">
                     <p class="taskLabel">Scrub</p>
-                    <button class="completeSubtask, taskBtn">Mark Complete</button>
-                    <button class="editTask, taskBtn">Edit Task</button>
-                    <button class="addSubsubtask, taskBtn">Add subtask</button>
+                    <button class="notes taskBtn" title="Make sure they're sparkly clean!">Notes 𓂃✍︎</button>
+                    <button class="completeTask taskBtn">Mark Complete</button>
+                    <button class="editTask taskBtn">Edit Task</button>
+                    <button class="addSubtask taskBtn">Add subtask</button>
                 </div>
             </section>
-            <section class="task">
-                <strong>+</strong>
+            <form id="newTaskBox">
+                <label id="newTask">✚ New Task:</label>
                 <input type="text" id="newTask" placeholder="Type your new task here.">
-            </section>
+                <button type="submit" id="submitNewTask">→</button>
+            </form>
         </main>
     </body>
 </html>
