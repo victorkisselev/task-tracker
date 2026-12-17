@@ -64,21 +64,21 @@ const form = document.getElementById("newTaskBox");
 const newTaskInput = document.getElementById("newTask");
 const newTaskSubmit = document.getElementById("submitNewTask");
 
-function drawTask(id) {
-    let task = `
+function drawTask(task) {
+    let taskDrawn = `
     <div class="task">
-    <p class="taskLabel">${tasks[id - 1].title}</p>
-    <button class="notes taskBtn" title="${tasks[id - 1].notes}">Notes 𓂃✍︎</button>
+    <p class="taskLabel">${task.title}</p>
+    <button class="notes taskBtn" title="${task.notes}">Notes 𓂃✍︎</button>
     <button class="completeTask taskBtn">Mark Complete</button>
     <button class="editTask taskBtn">Edit Task</button>
     <button class="addSubtask taskBtn">Add subtask</button>
-    ${drawTask((id - 1).children[1])}
+    ${drawTask(task.children[1])}
     </div>
     `;
-    return task;
+    return taskDrawn;
 }
 
 function renderTasks() {
-    tasksBox.innerHTML = drawTask(1);
+    tasksBox.innerHTML = drawTask(tasks[1]);
 }
 renderTasks();
