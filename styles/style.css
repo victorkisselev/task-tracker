@@ -28,12 +28,12 @@ body {
     max-width: 900px;
     margin: 40px auto;
     padding: 30px;
-    min-height: 90vh;
+    min-height: calc(90vh - 125px);
     background-color: #575757;
     border: 6px dashed #363636;
 }
 
-.task, .subtask{
+.task{
     background: linear-gradient(90deg, rgba(255, 255, 255, 0.075), transparent);
     padding-left: 15px;
     padding-right: 5px;
@@ -44,16 +44,19 @@ body {
     margin-left: 10px;
     border-radius: var(--radius);
     border-left: 6px solid #363636;
+    min-height: 55px;
+    max-height: calc(70vh - 75px);
+    overflow-y: auto;
 }
 
-.task.complete, .subtask.complete{
+.task.complete{
     border-left: 6px solid #5c5c5c;
-    .taskLabel, .subtaskLabel {
+    .taskLabel {
         text-decoration: line-through;
     }
 }
 
-.task:hover, .subtask:hover{
+.task:hover{
     > .taskBtn {
         display: inline-block;
     }
