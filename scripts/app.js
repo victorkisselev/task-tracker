@@ -68,6 +68,9 @@ function drawTask(task) {
     let taskDrawn = document.createElement("div");
         taskDrawn.id = "task" + task.id;
         taskDrawn.classList.add("task");
+        if (task.completed) {
+            taskDrawn.classList.add("complete");
+        }
     let taskLabel = document.createElement("p");
         taskLabel.textContent = task.title;
         taskLabel.id = "taskLabel" + task.id;
@@ -81,10 +84,14 @@ function drawTask(task) {
         notesBtn.addEventListener("click", () => {showNotes(task.id)});
         taskDrawn.appendChild(notesBtn);
     let completeTaskBtn = document.createElement("button");
-        completeTaskBtn.textContent = "Mark Complete";
+        if (task.completed) {completeTaskBtn.textContent = "Mark Incomplete"
+            completeTaskBtn.addEventListener("click", () => {incompleteTask(task.id)});
+        }
+        else {completeTaskBtn.textContent = "Mark Complete"
+            completeTaskBtn.addEventListener("click", () => {completeTask(task.id)});
+        }
         completeTaskBtn.id = "completeTask" + task.id;
         completeTaskBtn.classList.add("completeTask", "taskBtn");
-        completeTaskBtn.addEventListener("click", () => {completeTask(task.id)});
         taskDrawn.appendChild(completeTaskBtn);
     let editTaskBtn = document.createElement("button");
         editTaskBtn.textContent = "Edit Task";
@@ -99,8 +106,8 @@ function drawTask(task) {
         addSubtaskBtn.addEventListener("click", () => {addSubtask(task.id)});
         taskDrawn.appendChild(addSubtaskBtn);
     let taskChildren = document.createElement("div");
-        task.children.forEach({
-            subtaskDrawn = drawTask(child);
+        task.children.forEach((child) => {
+            let subtaskDrawn = drawTask(child);
             subtaskDrawn.classList.add("subtask", "task" + task.id);
             taskChildren.appendChild(subtaskDrawn);
         });
@@ -108,13 +115,27 @@ function drawTask(task) {
     return taskDrawn;
 }
 
+const tasksRendered = [];
+function renderTasks(reload) {
+    tasks.forEach((task) => {
+        if (!tasksRendered.includes(task.id)) {
+        tasksBox.appendChild(drawTask(task));
+        tasksRendered.push(task.id);
+        console.log("Rendered task" + task.id);
+        }
+        else if (reload) {
+            document.getElementById("task" + task.id).innerHTML = drawTask(task).innerHTML;
+            console.log("Reloaded task" + task.id);
+        }
+    });
+}
+renderTasks();
+renderTasks(true);
+renderTasks(true);
+
 function showNotes(taskId) {};
 function completeTask(taskId) {};
+function incompleteTask(taskId) {};
 function editTask(taskId) {};
 function addSubtask(taskId) {};
 function addTask() {};
-
-function renderTasks() {
-    tasksBox.appendChild(drawTask(tasks[0]));
-}
-renderTasks();
